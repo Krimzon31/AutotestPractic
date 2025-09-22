@@ -11,14 +11,11 @@ import static org.junit.Assert.assertEquals;
 public class Test_Case_Edg extends Autotest_Edg {
     String urlBefore;
 
-    //метод включения переключателей и нажатия на кнопку
     public void switchesAndButtonClick(WebDriver driver) {
-        //находим объекты
         WebElement newsSwitch = driver.findElement(By.xpath("//input[@type='checkbox'  and @name='newsletter']"));
         WebElement agreeSwitch = driver.findElement(By.xpath("//input[@type='checkbox'  and @name='agree']"));
         WebElement buttonContinue = driver.findElement(By.xpath("//button[text()='Продолжить']"));
 
-        //листаем страницу до объекта кнопки чтобы захватить и переключатели т.к. они выше кнопки
         scroll(buttonContinue);
 
         if (!newsSwitch.isSelected()) {
@@ -28,12 +25,10 @@ public class Test_Case_Edg extends Autotest_Edg {
             agreeSwitch.click();
         }
 
-        //сохраняем адрес, так как после нажатия кнопки может измениться, это нужно дя проверки
         urlBefore = driver.getCurrentUrl();
         buttonContinue.click();
     }
 
-    //ввод информации в текстовые поля
     public void otherDataInput(WebDriver driver, String name, String lastname, String email, String password) {
         String inputNameXpath = "//input[@placeholder='Имя']";
         WebElement inputName = edg_driver.findElement(By.xpath(inputNameXpath));
@@ -51,7 +46,6 @@ public class Test_Case_Edg extends Autotest_Edg {
         inputPassword.sendKeys(password);
     }
 
-    //метод пролистывания страницы вниз
     public void scroll(WebElement element){
 
         ((JavascriptExecutor) edg_driver).executeScript("arguments[0].scrollIntoView(true);", element);
